@@ -62,6 +62,11 @@ export const CONSOLE = {
           "id": "bwdportal",
           "label": "bwd Portal",
           "ic": "list"
+        },
+        {
+          "id": "apex",
+          "label": "Apex",
+          "ic": "key"
         }
       ]
     },
@@ -128,6 +133,9 @@ export const CONSOLE = {
     },
     "bwdportal": {
       "title": "bwd Portal"
+    },
+    "apex": {
+      "title": "Apex"
     },
     "people": {
       "title": "People"
@@ -232,6 +240,13 @@ export const CONSOLE = {
     ],
     [
       "bwd Portal: roles, teachers, classes",
+      "Edit",
+      "Edit",
+      "Read",
+      "No"
+    ],
+    [
+      "Apex: Pro keys, riders, app config",
       "Edit",
       "Edit",
       "Read",
