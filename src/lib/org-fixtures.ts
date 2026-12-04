@@ -1,6 +1,7 @@
 // planary-org answered from the handoff's sample data (content/fixtures/console.json), shaped like
 // the real API (org-contract.ts). Only used when NEXT_PUBLIC_CONSOLE_DATA=fixtures.
 
+import { apexConfig, apexKeys, apexRider, apexRiders, apexStats } from "./apex-fixtures";
 import { bwdClasses, bwdPeople, bwdPerson, bwdSubjects } from "./bwdportal-fixtures";
 import { CONSOLE_FIXTURES as F } from "./console-fixtures";
 import type {
@@ -74,6 +75,7 @@ const MATRIX: Record<Area, [Access, Access, Access, Access]> = {
   wishlist: ["read", "read", "read", "read"],
   vault: ["read", "read", "read", "none"],
   bwdportal: ["edit", "edit", "read", "none"],
+  apex: ["edit", "edit", "read", "none"],
   people: ["edit", "edit", "read", "none"],
   people_ban: ["edit", "none", "none", "none"],
   audit: ["read", "read", "none", "none"],
@@ -516,6 +518,11 @@ export async function fixtureCall<T>(method: "GET" | "POST", path: string): Prom
     [/^\/console\/bwdportal\/people\/([^/]+)$/, () => bwdPerson(m![1])],
     [/^\/console\/bwdportal\/classes$/, bwdClasses],
     [/^\/console\/bwdportal\/subjects$/, bwdSubjects],
+    [/^\/console\/apex\/stats$/, apexStats],
+    [/^\/console\/apex\/keys$/, apexKeys],
+    [/^\/console\/apex\/riders$/, () => apexRiders(q)],
+    [/^\/console\/apex\/riders\/([^/]+)$/, () => apexRider(m![1])],
+    [/^\/console\/apex\/config$/, apexConfig],
     [
       /^\/console\/people$/,
       () => {

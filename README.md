@@ -18,6 +18,7 @@ The back office for every Planary app at **admin.planary.ch**. Staff only, in En
 | Casino | `/casino/*` | the casino API's `/admin` routes, the pages as before |
 | Wishlist | `/wishlist` | totals only, through planary-org from the Wishlist API |
 | Vault | `/vault` | storage per person (plan, used of quota, files, last visit), through planary-org from the Vault API. Never file names or contents |
+| Apex | `/apex`, `/apex/keys`, `/apex/riders`, `/apex/riders/[id]`, `/apex/config` | planary-org from apex-sync: numbers, Pro keys (unlimited ones for friends, batches, revoke), riders with their Pro and devices (take away Pro, sign a device out), the app's remote config |
 | Audit log | `/audit` | planary-org and the casino API |
 | Staff and roles | `/staff` | planary-org; role changes are mirrored to the casino API |
 

@@ -84,6 +84,7 @@ const AREAS: [string, string][] = [
   ["casino", "Casino"],
   ["wishlist", "Wishlist"],
   ["bwdportal", "bwd Portal"],
+  ["apex", "Apex"],
   ["staff", "Staff"],
   ["portal", "Portal (customers)"],
 ];
