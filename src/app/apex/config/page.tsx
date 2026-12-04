@@ -15,6 +15,7 @@ const FEATURES: [keyof ApexConfig["features"], string, string][] = [
   ["weather", "Weather along the ride", "MeteoSwiss forecasts on the routes screen (Pro)."],
   ["rideCheck", "Ride check", "Good to ride / with care / leave the bike."],
   ["passStatus", "Pass status", "Open and closed passes in planning."],
+  ["reports", "Hazard reports", "Riders report gravel, accidents, closures; shown and spoken on rides."],
 ];
 
 function Config() {

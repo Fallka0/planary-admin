@@ -1,6 +1,6 @@
 // Sample Apex data for the Console's fixture mode (NEXT_PUBLIC_CONSOLE_DATA=fixtures).
 
-import type { ApexConfig, ApexKey, ApexRider, ApexRiderDetail, ApexStats } from "./org-contract";
+import type { ApexConfig, ApexKey, ApexReport, ApexRider, ApexRiderDetail, ApexStats } from "./org-contract";
 
 // The fixtures' fixed clock (FIXTURE_NOW in org.ts). Not imported: org.ts loads these fixtures,
 // so importing back would read it before it's set.
@@ -53,6 +53,14 @@ export function apexRider(id: string): ApexRiderDetail {
 export function apexConfig(): ApexConfig {
   return {
     freeRidesPerDay: 3, minVersion: "0.1.0", latestVersion: "0.2.0", banner: { text: "Grimsel and Furka open early this year!", tone: "info" },
-    features: { groups: true, crews: true, weather: true, rideCheck: true, passStatus: true }, groupsRequirePro: false,
+    features: { groups: true, crews: true, weather: true, rideCheck: true, passStatus: true, reports: true }, groupsRequirePro: false,
   };
 }
+
+const reports: ApexReport[] = [
+  { id: "rep1", kind: "slippery", lat: 46.7466, lon: 7.4535, createdAt: FIXTURE_NOW - 40 * 60_000, expiresAt: FIXTURE_NOW + 5 * 3600_000, confirms: 3, goneVotes: 0, active: true, removedAt: null, removedBy: null, by: { id: "r_anna", name: "Anna Keller", email: "anna.keller@example.ch" } },
+  { id: "rep2", kind: "roadworks", lat: 46.5603, lon: 8.3375, createdAt: FIXTURE_NOW - 26 * 3600_000, expiresAt: FIXTURE_NOW + 46 * 3600_000, confirms: 1, goneVotes: 0, active: true, removedAt: null, removedBy: null, by: { id: "r_jonas", name: "Jonas Meier", email: "jonas.meier@example.ch" } },
+  { id: "rep3", kind: "animal", lat: 46.83, lon: 7.71, createdAt: FIXTURE_NOW - 5 * 3600_000, expiresAt: FIXTURE_NOW - 4 * 3600_000, confirms: 0, goneVotes: 2, active: false, removedAt: FIXTURE_NOW - 4.5 * 3600_000, removedBy: "riders", by: { id: "r_lina", name: "Lina Brunner", email: "lina.brunner@example.ch" } },
+];
+
+export const apexReports = () => ({ reports });
