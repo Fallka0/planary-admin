@@ -1,7 +1,7 @@
 // planary-org answered from the handoff's sample data (content/fixtures/console.json), shaped like
 // the real API (org-contract.ts). Only used when NEXT_PUBLIC_CONSOLE_DATA=fixtures.
 
-import { apexConfig, apexKeys, apexRider, apexRiders, apexStats } from "./apex-fixtures";
+import { apexConfig, apexKeys, apexReports, apexRider, apexRiders, apexStats } from "./apex-fixtures";
 import { bwdClasses, bwdPeople, bwdPerson, bwdSubjects } from "./bwdportal-fixtures";
 import { CONSOLE_FIXTURES as F } from "./console-fixtures";
 import type {
@@ -523,6 +523,7 @@ export async function fixtureCall<T>(method: "GET" | "POST", path: string): Prom
     [/^\/console\/apex\/riders$/, () => apexRiders(q)],
     [/^\/console\/apex\/riders\/([^/]+)$/, () => apexRider(m![1])],
     [/^\/console\/apex\/config$/, apexConfig],
+    [/^\/console\/apex\/reports$/, apexReports],
     [
       /^\/console\/people$/,
       () => {
