@@ -1,6 +1,6 @@
 // Sample Apex data for the Console's fixture mode (NEXT_PUBLIC_CONSOLE_DATA=fixtures).
 
-import type { ApexConfig, ApexKey, ApexReport, ApexRider, ApexRiderDetail, ApexStats } from "./org-contract";
+import type { ApexConfig, ApexCrash, ApexCrashGroup, ApexKey, ApexReport, ApexRider, ApexRiderDetail, ApexStats } from "./org-contract";
 
 // The fixtures' fixed clock (FIXTURE_NOW in org.ts). Not imported: org.ts loads these fixtures,
 // so importing back would read it before it's set.
@@ -64,3 +64,13 @@ const reports: ApexReport[] = [
 ];
 
 export const apexReports = () => ({ reports });
+
+const crashGroups: ApexCrashGroup[] = [
+  { kind: "crash", signature: "EXC_BAD_ACCESS · SIGSEGV · iosApp+1844212", count: 4, last: FIXTURE_NOW - 3 * 3_600_000, latestId: 12, versions: ["0.2.0 (14)"], systems: ["iPhone OS 26.1"] },
+  { kind: "hang", signature: "hang iosApp+912440 3s", count: 2, last: FIXTURE_NOW - 26 * 3_600_000, latestId: 9, versions: ["0.2.0 (13)", "0.2.0 (14)"], systems: ["iPhone OS 26.0", "iPhone OS 26.1"] },
+];
+export const apexCrashes = () => ({ days: 14, groups: crashGroups });
+export const apexCrash = (id: string): ApexCrash => ({
+  id: Number(id), at: FIXTURE_NOW - 3 * 3_600_000, kind: "crash", signature: crashGroups[0].signature, appVersion: "0.2.0 (14)", os: "iPhone OS 26.1", model: "iPhone17,1",
+  payload: JSON.stringify({ exceptionType: 1, signal: 11, callStackTree: { callStacks: [] } }, null, 2),
+});
