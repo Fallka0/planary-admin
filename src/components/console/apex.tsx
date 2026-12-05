@@ -4,13 +4,14 @@ import Link from "next/link";
 import type { ApexKey, ApexRider } from "@/lib/org-contract";
 import { date } from "@/lib/fmt";
 
-/** Overview, Keys, Riders, Reports and Config: the pages of the Apex section. */
-export function ApexTabs({ on }: { on: "overview" | "keys" | "riders" | "reports" | "config" }) {
+/** Overview, Keys, Riders, Reports, Crashes and Config: the pages of the Apex section. */
+export function ApexTabs({ on }: { on: "overview" | "keys" | "riders" | "reports" | "crashes" | "config" }) {
   const tabs: [typeof on, string, string][] = [
     ["overview", "Overview", "/apex"],
     ["keys", "Pro keys", "/apex/keys"],
     ["riders", "Riders", "/apex/riders"],
     ["reports", "Reports", "/apex/reports"],
+    ["crashes", "Crashes", "/apex/crashes"],
     ["config", "App config", "/apex/config"],
   ];
   return (
