@@ -67,6 +67,11 @@ export const CONSOLE = {
           "id": "apex",
           "label": "Apex",
           "ic": "key"
+        },
+        {
+          "id": "tintit",
+          "label": "Tintit",
+          "ic": "image"
         }
       ]
     },
@@ -136,6 +141,9 @@ export const CONSOLE = {
     },
     "apex": {
       "title": "Apex"
+    },
+    "tintit": {
+      "title": "Tintit"
     },
     "people": {
       "title": "People"
@@ -251,6 +259,13 @@ export const CONSOLE = {
       "Edit",
       "Read",
       "No"
+    ],
+    [
+      "Tintit: usage counts",
+      "Read",
+      "Read",
+      "Read",
+      "Read"
     ],
     [
       "People: suspend and restrict",

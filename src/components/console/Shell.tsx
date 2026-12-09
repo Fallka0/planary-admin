@@ -69,10 +69,11 @@ const NAV_AREA: Record<string, Area[]> = {
   vault: ["vault"],
   bwdportal: ["bwdportal"],
   apex: ["apex"],
+  tintit: ["tintit"],
   audit: ["audit"],
   staff: ["staff"],
 };
-const NAV_HREF: Record<string, string> = { overview: "/", status: "/status", customers: "/customers", people: "/people", support: "/support", tournament: "/tournament", casino: "/casino", wishlist: "/wishlist", vault: "/vault", bwdportal: "/bwdportal", apex: "/apex", audit: "/audit", staff: "/staff" };
+const NAV_HREF: Record<string, string> = { overview: "/", status: "/status", customers: "/customers", people: "/people", support: "/support", tournament: "/tournament", casino: "/casino", wishlist: "/wishlist", vault: "/vault", bwdportal: "/bwdportal", apex: "/apex", tintit: "/tintit", audit: "/audit", staff: "/staff" };
 
 function active(pathname: string, id: string) {
   const href = NAV_HREF[id];
